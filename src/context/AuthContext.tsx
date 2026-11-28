@@ -12,10 +12,14 @@ interface AuthContextType {
 export const AuthContext = createContext<AuthContextType | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  let usuarioInicial: Usuario | null = null
   const guardado = sessionStorage.getItem("usuario")
-  const inicial: Usuario | null = guardado && getToken() ? JSON.parse(guardado) : null
 
-  const [usuario, setUsuario] = useState<Usuario | null>(inicial)
+  if (guardado && getToken()) {
+    usuarioInicial = JSON.parse(guardado)
+  }
+
+  const [usuario, setUsuario] = useState<Usuario | null>(usuarioInicial)
 
   async function login(email: string, password: string) {
     const datos = await api<LoginRespuesta>("/users/login", {

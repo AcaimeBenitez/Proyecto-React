@@ -1,75 +1,26 @@
-# React + TypeScript + Vite
+# Videojuegos API
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Título y Breve Descripción
+- Front hecho con react para la API realizada en la Clase de Despliegue web entorno desarrollo. La Página se llama Videojuegos API y mostrará en el front los videojuegos, reseñas y usuarios que hay en la API.
 
-Currently, two official plugins are available:
+## Tecnologías
+- React y TypeScript para construir la interfaz, Vite para arrancar el proyecto, React Router para las páginas y Emotion para los estilos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos
+- Node instalado y la API arrancada en el puerto 3000.
 
-## React Compiler
+## Manera de Usarlo
+- Descargamos las dependencias necesarias con npm install y lo iniciamos con npm run dev estando en la carpeta del proyecto.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cosas a poder hacer
+- Iniciar sesión para poder usar la página en modo admin.
+- Podemos ver los videojuegos existentes, como a su vez añadir nuevos, editarlos o eliminarlos.
+- Podemos ver las reseñas hechas por los usuarios y eliminar alguna si incumple las normativas de la página.
+- Podemos ver los usuarios registrados en nuestra página, editar alguno si hay algún problema o eliminarlo por si se da de baja en la página web.
 
-## Expanding the ESLint configuration
+## Página de Inicio
+- La página de inicio es una sala de control donde se encuentra el total de videojuegos, usuarios y reseñas.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Usuario Admin
+- Usuario:admin@example.com
+- Contraseña:DawSeguro2026A

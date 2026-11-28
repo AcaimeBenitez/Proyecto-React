@@ -1,6 +1,6 @@
 const BASE_URL = "http://localhost:3000"
 
-export function getToken(): string | null {
+export function getToken() {
   return sessionStorage.getItem("token")
 }
 
@@ -15,22 +15,24 @@ export function clearToken() {
 export async function api<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
   const token = getToken()
 
-  const cabeceras: Record<string, string> = {
-    "Content-Type": "application/json",
-  }
+  let autorizacion = ""
   if (token) {
-    cabeceras.Authorization = "Bearer " + token
+    autorizacion = "Bearer " + token
   }
 
   const respuesta = await fetch(BASE_URL + ruta, {
     method: opciones.method,
     body: opciones.body,
     signal: opciones.signal,
-    headers: cabeceras,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: autorizacion,
+    },
   })
 
   if (respuesta.status === 401 && ruta !== "/users/login") {
     clearToken()
+    sessionStorage.removeItem("usuario")
     window.location.href = "/login"
     throw new Error("Sesión caducada")
   }
@@ -39,7 +41,9 @@ export async function api<T>(ruta: string, opciones: RequestInit = {}): Promise<
     let mensaje = "Error en la petición"
     try {
       const datos = await respuesta.json()
-      mensaje = datos.msg
+      if (datos.msg) {
+        mensaje = datos.msg
+      }
     } catch {
     }
     throw new Error(mensaje)

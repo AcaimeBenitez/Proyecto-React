@@ -24,7 +24,7 @@ const Titulo = styled.h1`
 
 const Enlace = styled(NavLink)`
   padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
-  border-radio_borde: ${({ theme }) => theme.radio_borde.poco};
+  border-radius: ${({ theme }) => theme.radio_borde.poco};
   color: ${({ theme }) => theme.color.blanco};
   text-decoration: none;
 
@@ -45,6 +45,7 @@ function Sidebar() {
       <Enlace to="/perfil">Perfil</Enlace>
       <Enlace to="/videojuegos">Videojuegos</Enlace>
       <Enlace to="/resenas">Reseñas</Enlace>
+      <Enlace to="/usuarios">Usuarios</Enlace>
     </Barra>
   )
 }

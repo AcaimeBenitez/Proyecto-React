@@ -3,6 +3,7 @@ import { useState } from "react"
 import { useGet } from "../hooks/useGet"
 import type { Review as ReviewTipo } from "../types"
 import { api } from "../services/api"
+import Modal from "../componentes/Modal"
 
 const Pagina = styled.div`
   min-height: 900px;
@@ -57,40 +58,12 @@ const BotonEliminar = styled.button`
   cursor: pointer;
 `
 
-const BotonCancelar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
+const BotonCancelar = styled(BotonEliminar)`
   background: ${({ theme }) => theme.color.gris};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
 `
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
-`
-
-const Fondo = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 10;
-`
-
-const Caja = styled.div`
-  width: 100%;
-  max-width: 400px;
-  padding: ${({ theme }) => theme.espaciado.grande};
-  background: ${({ theme }) => theme.color.blanco};
-  color: ${({ theme }) => theme.color.negro};
-  border-radius: ${({ theme }) => theme.radio_borde.medio};
-  text-align: center;
 `
 
 function Review() {
@@ -144,16 +117,13 @@ function Review() {
       </Grid>
 
       {reviewAEliminar && (
-        <Fondo>
-          <Caja>
-            <h2>Eliminar reseña</h2>
-            <p>¿Seguro que quieres eliminar la reseña de "{reviewAEliminar.videojuego.name}"?</p>
-            <Acciones>
-              <BotonCancelar type="button" onClick={() => setReviewAEliminar(null)}>Cancelar</BotonCancelar>
-              <BotonEliminar type="button" onClick={eliminar}>Eliminar</BotonEliminar>
-            </Acciones>
-          </Caja>
-        </Fondo>
+        <Modal titulo="Eliminar reseña">
+          <p>¿Seguro que quieres eliminar la reseña de "{reviewAEliminar.videojuego.name}"?</p>
+          <Acciones>
+            <BotonCancelar type="button" onClick={() => setReviewAEliminar(null)}>Cancelar</BotonCancelar>
+            <BotonEliminar type="button" onClick={eliminar}>Eliminar</BotonEliminar>
+          </Acciones>
+        </Modal>
       )}
     </Pagina>
   )

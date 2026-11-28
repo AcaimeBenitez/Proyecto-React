@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import { useGet } from "../hooks/useGet"
-import type { Videojuego } from "../types"
+import type { Review, UsuarioAdmin, Videojuego } from "../types"
 
 const Pagina = styled.div`
   min-height: 900px;
@@ -38,7 +38,8 @@ const Etiqueta = styled.p`
 
 function Inicio() {
   const { datos: videojuegos } = useGet<Videojuego[]>("/videojuegos?limit=100")
-
+  const { datos: resenas } = useGet<Review[]>("/reviews?limit=100")
+  const { datos: usuarios } = useGet<{ data: UsuarioAdmin[] }>("/users?limit=100")
 
   return (
     <Pagina>
@@ -48,6 +49,14 @@ function Inicio() {
           <Tarjeta>
             <Numero>{videojuegos ? videojuegos.length : "..."}</Numero>
             <Etiqueta>Videojuegos</Etiqueta>
+          </Tarjeta>
+          <Tarjeta>
+            <Numero>{resenas ? resenas.length : "..."}</Numero>
+            <Etiqueta>Reseñas</Etiqueta>
+          </Tarjeta>
+          <Tarjeta>
+            <Numero>{usuarios ? usuarios.data.length : "..."}</Numero>
+            <Etiqueta>Usuarios</Etiqueta>
           </Tarjeta>
         </Resumen>
       </div>

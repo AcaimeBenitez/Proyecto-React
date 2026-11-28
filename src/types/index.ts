@@ -34,3 +34,16 @@ export interface DatosVideojuego {
   plataforma: string
   type: string
 }
+
+export interface UsuarioAdmin {
+  _id: string
+  nombre: string
+  email: string
+  rol: string
+}
+
+export interface DatosUsuario {
+  nombre: string
+  email: string
+  rol: string
+}

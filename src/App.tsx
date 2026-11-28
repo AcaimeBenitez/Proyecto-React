@@ -9,6 +9,8 @@ import Review from "./pages/Review"
 import NotFound from "./pages/NotFound"
 import EditarVideojuego from "./pages/EditarVideojuego"
 import CrearVideojuego from "./pages/CrearVideojuego"
+import Usuarios from "./pages/Usuarios"
+import EditarUsuario from "./pages/EditarUsuario"
 
 function App() {
   return (
@@ -20,9 +22,11 @@ function App() {
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/videojuegos" element={<Recursos />} />
           <Route path="/videojuegos/nuevo" element={<CrearVideojuego />} />
-          <Route path="/resenas" element={<Review />} />
-          <Route path="*" element={<NotFound />} />
           <Route path="/videojuegos/:id/editar" element={<EditarVideojuego />} />
+          <Route path="/resenas" element={<Review />} />
+          <Route path="/usuarios" element={<Usuarios />} />
+          <Route path="/usuarios/:id/editar" element={<EditarUsuario />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
     </Routes>

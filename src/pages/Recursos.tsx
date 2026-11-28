@@ -5,10 +5,12 @@ import type { Videojuego } from "../types"
 import { useNavigate } from "react-router"
 import { useAuth } from "../hooks/useAuth"
 import { api } from "../services/api"
+import Modal from "../componentes/Modal"
 
 const Pagina = styled.div`
   min-height: 900px;
   padding: ${({ theme }) => theme.espaciado.medio};
+  color: ${({ theme }) => theme.color.blanco};
   background: ${({ theme }) => theme.color.negro};
 `
 
@@ -98,36 +100,13 @@ const BotonCancelar = styled.button`
   padding: ${({ theme }) => theme.espaciado.poco};
   border: none;
   border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
+  background: ${({ theme }) => theme.color.gris};
   color: ${({ theme }) => theme.color.blanco};
   cursor: pointer;
 `
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
-`
-
-const Fondo = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 10;
-`
-
-const Caja = styled.div`
-  width: 100%;
-  max-width: 400px;
-  padding: ${({ theme }) => theme.espaciado.grande};
-  background: ${({ theme }) => theme.color.blanco};
-  color: ${({ theme }) => theme.color.negro};
-  border-radius: ${({ theme }) => theme.radio_borde.medio};
-  text-align: center;
 `
 
 function Recursos() {
@@ -208,16 +187,13 @@ function Recursos() {
       </Centro>
 
       {videojuegoAEliminar && (
-        <Fondo>
-          <Caja>
-            <h2>Eliminar videojuego</h2>
-            <p>¿Seguro que quieres eliminar "{videojuegoAEliminar.name}"?</p>
-            <Acciones>
-              <BotonCancelar type="button" onClick={() => setVideojuegoAEliminar(null)}>Cancelar</BotonCancelar>
-              <BotonEliminar type="button" onClick={eliminar}>Eliminar</BotonEliminar>
-            </Acciones>
-          </Caja>
-        </Fondo>
+        <Modal titulo="Eliminar videojuego">
+          <p>¿Seguro que quieres eliminar "{videojuegoAEliminar.name}"?</p>
+          <Acciones>
+            <BotonCancelar type="button" onClick={() => setVideojuegoAEliminar(null)}>Cancelar</BotonCancelar>
+            <BotonEliminar type="button" onClick={eliminar}>Eliminar</BotonEliminar>
+          </Acciones>
+        </Modal>
       )}
     </Pagina>
   )
