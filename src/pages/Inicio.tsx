@@ -29,11 +29,13 @@ const Numero = styled.p`
   font-size: 32px;
   font-weight: bold;
   color: ${({ theme }) => theme.color.azul};
+  text-align: center;
 `
 
 const Etiqueta = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.color.gris};
+  text-align: center;
 `
 
 function Inicio() {

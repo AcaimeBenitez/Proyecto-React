@@ -17,14 +17,13 @@ const BotonUsuario = styled.button`
   align-items: center;
   gap: ${({ theme }) => theme.espaciado.poco};
   border: none;
-  background: transparent;
   color: ${({ theme }) => theme.color.negro};
   cursor: pointer;
 `
 
 const Avatar = styled.span`
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,15 +57,6 @@ const Opcion = styled.button`
   }
 `
 
-const BotonEntrar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
 function Navbar() {
   const { usuario, logout } = useAuth()
   const navigate = useNavigate()
@@ -83,19 +73,11 @@ function Navbar() {
     navigate("/login")
   }
 
-  if (!usuario) {
-    return (
-      <Barra>
-        <BotonEntrar onClick={() => navigate("/login")}>Iniciar sesión</BotonEntrar>
-      </Barra>
-    )
-  }
-
   return (
     <Barra>
       <BotonUsuario onClick={() => setAbierto(!abierto)}>
-        <Avatar>{usuario.nombre.charAt(0).toUpperCase()}</Avatar>
-        {usuario.nombre}
+        <Avatar>{usuario?.nombre.charAt(0).toUpperCase()}</Avatar>
+        {usuario?.nombre}
       </BotonUsuario>
 
       {abierto && (

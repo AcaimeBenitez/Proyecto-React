@@ -10,6 +10,7 @@ const Pagina = styled.div`
   min-height: 900px;
   padding: ${({ theme }) => theme.espaciado.medio};
   background: ${({ theme }) => theme.color.negro};
+  color: ${({ theme }) => theme.color.blanco};
 `
 
 const Centro = styled.div`
@@ -37,8 +38,9 @@ const Tabla = styled.table`
   th {
     padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
     text-align: left;
-    color: ${({ theme }) => theme.color.gris};
+    color: ${({ theme }) => theme.color.blanco};
     font-weight: normal;
+    background-color: ${({ theme }) => theme.color.azul}
   }
 
   td {
@@ -50,10 +52,6 @@ const Tabla = styled.table`
     font-weight: bold;
   }
 
-  th:last-of-type,
-  td:last-of-type {
-    text-align: right;
-  }
 `
 
 const Acciones = styled.div`
@@ -81,11 +79,15 @@ const BotonEliminar = styled.button`
 `
 
 const BotonCancelar = styled(BotonEliminar)`
-  background: ${({ theme }) => theme.color.gris};
+  background: ${({ theme }) => theme.color.azul};
 `
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
+`
+
+const MensajeCargando = styled.p`
+  color: ${({ theme }) => theme.color.blanco};
 `
 
 function Usuarios() {
@@ -94,8 +96,8 @@ function Usuarios() {
   const [errorEliminar, setErrorEliminar] = useState("")
   const [usuarioAEliminar, setUsuarioAEliminar] = useState<UsuarioAdmin | null>(null)
 
-  if (cargando) return <p>Cargando usuarios...</p>
-  if (error) return <p>{error}</p>
+  if (cargando) return <MensajeCargando>Cargando usuarios...</MensajeCargando>
+  if (error) return <MensajeCargando>{error}</MensajeCargando>
 
   const usuarios = datos ? datos.data : []
 
@@ -156,7 +158,7 @@ function Usuarios() {
 
       {usuarioAEliminar && (
         <Modal titulo="Eliminar usuario">
-          <p>¿Seguro que quieres eliminar a "{usuarioAEliminar.nombre}"?</p>
+          <p>¿Seguro que quieres eliminar al usuario con nombre "{usuarioAEliminar.nombre}"?</p>
           <Acciones>
             <BotonCancelar type="button" onClick={() => setUsuarioAEliminar(null)}>Cancelar</BotonCancelar>
             <BotonEliminar type="button" onClick={eliminar}>Eliminar</BotonEliminar>

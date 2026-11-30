@@ -15,6 +15,10 @@ const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
 `
 
+const MensajeCargando = styled.p`
+  color: ${({ theme }) => theme.color.blanco};
+` 
+
 function EditarVideojuego() {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -37,9 +41,9 @@ function EditarVideojuego() {
     }
   }
 
-  if (cargando) return <Pagina><p>Cargando videojuego...</p></Pagina>
+  if (cargando) return <MensajeCargando>Cargando videojuego....</MensajeCargando>
   if (error) return <Pagina><MensajeError>{error}</MensajeError></Pagina>
-  if (!datos) return <Pagina><p>El videojuego no existe</p></Pagina>
+  if (!datos) return <MensajeCargando>El videojuego no existe</MensajeCargando>
 
   return (
     <Pagina>

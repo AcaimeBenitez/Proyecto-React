@@ -59,11 +59,15 @@ const BotonEliminar = styled.button`
 `
 
 const BotonCancelar = styled(BotonEliminar)`
-  background: ${({ theme }) => theme.color.gris};
+  background: ${({ theme }) => theme.color.azul};
 `
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
+`
+
+const MensajeCargando = styled.p`
+  color: ${({ theme }) => theme.color.blanco};
 `
 
 function Review() {
@@ -71,8 +75,8 @@ function Review() {
   const [errorEliminar, setErrorEliminar] = useState("")
   const [reviewAEliminar, setReviewAEliminar] = useState<ReviewTipo | null>(null)
 
-  if (cargando) return <Pagina><p>Cargando reseñas...</p></Pagina>
-  if (error) return <Pagina><p>{error}</p></Pagina>
+  if (cargando) return <MensajeCargando>Cargando reseñas...</MensajeCargando>
+  if (error) return <MensajeCargando>{error}</MensajeCargando>
 
   const lista = datos ?? []
 

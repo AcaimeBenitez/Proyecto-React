@@ -14,6 +14,9 @@ const Pagina = styled.div`
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
 `
+const MensajeCargando = styled.p`
+  color: ${({ theme }) => theme.color.blanco};
+` 
 
 function EditarUsuario() {
   const { id } = useParams()
@@ -37,9 +40,9 @@ function EditarUsuario() {
     }
   }
 
-  if (cargando) return <Pagina><p>Cargando usuario...</p></Pagina>
+  if (cargando) return <MensajeCargando>Cargando usuario...</MensajeCargando>
   if (error) return <Pagina><MensajeError>{error}</MensajeError></Pagina>
-  if (!datos) return <Pagina><p>El usuario no existe</p></Pagina>
+  if (!datos) return <MensajeCargando>El usuario no existe</MensajeCargando>
 
   return (
     <Pagina>

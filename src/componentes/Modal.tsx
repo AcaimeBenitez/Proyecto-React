@@ -7,8 +7,8 @@ const Fondo = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 10;
+  background: ${({ theme }) => theme.color.negro}
+
 `
 
 const Caja = styled.div`

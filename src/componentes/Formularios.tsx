@@ -33,11 +33,6 @@ const Boton = styled.button`
   background: ${({ theme }) => theme.color.azul};
   color: ${({ theme }) => theme.color.blanco};
   cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
 `
 
 const BotonCancelar = styled(Boton)`

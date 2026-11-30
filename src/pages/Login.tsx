@@ -33,7 +33,7 @@ const Boton = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radio_borde.poco};
   background: ${({ theme }) => theme.color.azul};
-  color: white;
+  color: ${({ theme }) => theme.color.blanco};
   cursor: pointer;
 `
 

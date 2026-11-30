@@ -55,10 +55,10 @@ const Fila = styled.div`
   display: flex;
   justify-content: space-between;
   padding: ${({ theme }) => theme.espaciado.poco} 0;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid ${({ theme }) => theme.color.blanco};
 
   span:first-of-type {
-    color: ${({ theme }) => theme.color.gris};
+    color: ${({ theme }) => theme.color.negro};
   }
 `
 
@@ -76,35 +76,25 @@ function Perfil() {
   const { usuario } = useAuth()
   const navigate = useNavigate()
 
-  if (!usuario) {
-    return (
-      <Pagina>
-        <h1>Perfil</h1>
-        <p>Inicia sesión para ver tu perfil.</p>
-        <Boton onClick={() => navigate("/login")}>Iniciar sesión</Boton>
-      </Pagina>
-    )
-  }
-
   return (
     <Pagina>
       <h1>Perfil</h1>
       <Tarjeta>
-        <Avatar>{usuario.nombre.charAt(0).toUpperCase()}</Avatar>
-        <Nombre>{usuario.nombre}</Nombre>
-        <Etiqueta>{usuario.rol === "admin" ? "Administrador" : "Usuario"}</Etiqueta>
+        <Avatar>{usuario?.nombre.charAt(0).toUpperCase()}</Avatar>
+        <Nombre>{usuario?.nombre}</Nombre>
+        <Etiqueta>{usuario?.rol === "admin" ? "Administrador" : "Usuario"}</Etiqueta>
 
         <Fila>
           <span>Nombre</span>
-          <span>{usuario.nombre}</span>
+          <span>{usuario?.nombre}</span>
         </Fila>
         <Fila>
           <span>Email</span>
-          <span>{usuario.email}</span>
+          <span>{usuario?.email}</span>
         </Fila>
         <Fila>
           <span>Rol</span>
-          <span>{usuario.rol}</span>
+          <span>{usuario?.rol}</span>
         </Fila>
 
         <Boton onClick={() => navigate("/")}>Volver al inicio</Boton>

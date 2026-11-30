@@ -44,15 +44,16 @@ const Tabla = styled.table`
   th {
     padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
     text-align: left;
-    color: ${({ theme }) => theme.color.gris};
+    color: ${({ theme }) => theme.color.blanco};
     font-weight: normal;
+    background-color: ${({ theme }) => theme.color.azul}
   }
 
   td {
     padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
     border-top: 1px solid ${({ theme }) => theme.color.gris};
   }
-
+  
   td:first-of-type {
     font-weight: bold;
   }
@@ -73,7 +74,7 @@ const BotonAnadir = styled.button`
   padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
   border: none;
   border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
+  background: ${({ theme }) => theme.color.verde};
   color: ${({ theme }) => theme.color.blanco};
   cursor: pointer;
 `
@@ -100,13 +101,17 @@ const BotonCancelar = styled.button`
   padding: ${({ theme }) => theme.espaciado.poco};
   border: none;
   border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.gris};
+  background: ${({ theme }) => theme.color.azul};
   color: ${({ theme }) => theme.color.blanco};
   cursor: pointer;
 `
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
+`
+
+const MensajeCargando = styled.p`
+  color: ${({ theme }) => theme.color.blanco};
 `
 
 function Recursos() {
@@ -116,8 +121,8 @@ function Recursos() {
   const [errorEliminar, setErrorEliminar] = useState("")
   const [videojuegoAEliminar, setVideojuegoAEliminar] = useState<Videojuego | null>(null)
 
-  if (cargando) return <p>Cargando videojuegos...</p>
-  if (error) return <p>{error}</p>
+  if (cargando) return <MensajeCargando>Cargando videojuegos...</MensajeCargando>
+  if (error) return <MensajeCargando>{error}</MensajeCargando>
 
   const videojuegos = datos ?? []
 
@@ -140,16 +145,13 @@ function Recursos() {
       <Centro>
         <Cabezera>
           <h1>Videojuegos</h1>
-          <p>Mostrando {videojuegos.length} videojuegos</p>
         </Cabezera>
 
-        {usuario?.rol === "admin" && (
-          <BarraSuperior>
-            <BotonAnadir type="button" onClick={() => navigate("/videojuegos/nuevo")}>
-              Añadir videojuego
-            </BotonAnadir>
-          </BarraSuperior>
-        )}
+        <BarraSuperior>
+          <BotonAnadir type="button" onClick={() => navigate("/videojuegos/nuevo")}>
+            Añadir videojuego
+          </BotonAnadir>
+        </BarraSuperior>
 
         {errorEliminar && <MensajeError>{errorEliminar}</MensajeError>}
 
@@ -173,9 +175,7 @@ function Recursos() {
                   <td>{videojuego.type}</td>
                   <td>
                     <Acciones>
-                      {usuario?.rol === "admin" && (
-                        <BotonEditar onClick={() => navigate("/videojuegos/" + videojuego._id + "/editar")}>Editar</BotonEditar>
-                      )}
+                      <BotonEditar onClick={() => navigate("/videojuegos/" + videojuego._id + "/editar")}>Editar</BotonEditar>
                       <BotonEliminar type="button" onClick={() => setVideojuegoAEliminar(videojuego)}>Eliminar</BotonEliminar>
                     </Acciones>
                   </td>
@@ -188,7 +188,7 @@ function Recursos() {
 
       {videojuegoAEliminar && (
         <Modal titulo="Eliminar videojuego">
-          <p>¿Seguro que quieres eliminar "{videojuegoAEliminar.name}"?</p>
+          <p>¿Seguro que quieres eliminar el juego "{videojuegoAEliminar.name}"?</p>
           <Acciones>
             <BotonCancelar type="button" onClick={() => setVideojuegoAEliminar(null)}>Cancelar</BotonCancelar>
             <BotonEliminar type="button" onClick={eliminar}>Eliminar</BotonEliminar>
