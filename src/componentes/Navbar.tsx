@@ -40,21 +40,16 @@ const Menu = styled.div`
   display: flex;
   flex-direction: column;
   min-width: 160px;
-  background: ${({ theme }) => theme.color.blanco};
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
+  background: ${({ theme }) => theme.color.azul};
 `
 
 const Opcion = styled.button`
   padding: ${({ theme }) => theme.espaciado.poco};
   border: none;
-  background: transparent;
   color: ${({ theme }) => theme.color.negro};
   text-align: left;
   cursor: pointer;
 
-  &:hover {
-    background: ${({ theme }) => theme.color.blanco};
-  }
 `
 
 function Navbar() {

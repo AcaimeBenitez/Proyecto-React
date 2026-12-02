@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import { useState } from "react"
 import type { FormEvent } from "react"
 import type { DatosUsuario, UsuarioAdmin } from "../types"
+import Boton, {BotonCancelar} from "./Boton"
 
 const Form = styled.form`
   display: flex;
@@ -30,19 +31,6 @@ const Acciones = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.espaciado.poco};
   color: ${({ theme }) => theme.color.blanco};
-`
-
-const Boton = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.medio};
-  background: ${({ theme }) => theme.color.azul};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonCancelar = styled(Boton)`
-  background: ${({ theme }) => theme.color.rojo};
 `
 
 const MensajeError = styled.p`
@@ -85,7 +73,7 @@ function FormularioUsuario({ onGuardar, onCancelar, inicial, enviando }: Formula
         value={nombre}
         onChange={(e) => setNombre(e.target.value)}
         placeholder="Nombre"
-        maxLength={100}
+        maxLength={50}
       />
       <Campo
         type="email"

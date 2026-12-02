@@ -1,11 +1,12 @@
 import styled from "@emotion/styled"
 import { useState } from "react"
 import { useGet } from "../hooks/useGet"
+import { useDebounce } from "../hooks/useDebounce"
 import type { Videojuego } from "../types"
 import { useNavigate } from "react-router"
-import { useAuth } from "../hooks/useAuth"
 import { api } from "../services/api"
 import Modal from "../componentes/Modal"
+import Boton, { BotonAnadir,  BotonCancelar, BotonEliminar} from "../componentes/Boton"
 
 const Pagina = styled.div`
   min-height: 900px;
@@ -70,40 +71,10 @@ const Acciones = styled.div`
   gap: ${({ theme }) => theme.espaciado.poco};
 `
 
-const BotonAnadir = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.verde};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonEditar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
-  color:  ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonEliminar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.rojo};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonCancelar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
+const Buscador = styled.input`
+  padding:  ${({ theme }) => theme.espaciado.poco};
+  border: 1px solid ${({ theme }) => theme.color.gris};
+  border-radius: ${({ theme }) => theme.radio_borde.medio};
 `
 
 const MensajeError = styled.p`
@@ -115,16 +86,21 @@ const MensajeCargando = styled.p`
 `
 
 function Recursos() {
-  const { datos, setDatos, cargando, error } = useGet<Videojuego[]>("/videojuegos");
+  const { datos, setDatos, cargando, error } = useGet<Videojuego[]>("/videojuegos?limit=100");
   const navigate = useNavigate();
-  const { usuario } = useAuth();
   const [errorEliminar, setErrorEliminar] = useState("")
   const [videojuegoAEliminar, setVideojuegoAEliminar] = useState<Videojuego | null>(null)
+  const [busqueda, setBusqueda] = useState("")
+  const busquedaAtrasada = useDebounce(busqueda, 400)
 
   if (cargando) return <MensajeCargando>Cargando videojuegos...</MensajeCargando>
   if (error) return <MensajeCargando>{error}</MensajeCargando>
 
   const videojuegos = datos ?? []
+
+  const BuscarVideojuego = videojuegos.filter((videojuego) =>
+    videojuego.name.toLowerCase().includes(busquedaAtrasada.toLowerCase())
+  )
 
   async function eliminar() {
     if (!videojuegoAEliminar) return
@@ -147,6 +123,12 @@ function Recursos() {
           <h1>Videojuegos</h1>
         </Cabezera>
 
+        <Buscador
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+          placeholder="Buscar por nombre"
+        />
+
         <BarraSuperior>
           <BotonAnadir type="button" onClick={() => navigate("/videojuegos/nuevo")}>
             Añadir videojuego
@@ -155,7 +137,7 @@ function Recursos() {
 
         {errorEliminar && <MensajeError>{errorEliminar}</MensajeError>}
 
-        {videojuegos.length === 0 && <p>No hay videojuegos</p>}
+        {BuscarVideojuego.length === 0 && <p>No hay videojuegos</p>}
 
         <Contenedor>
           <Tabla>
@@ -168,14 +150,14 @@ function Recursos() {
               </tr>
             </thead>
             <tbody>
-              {videojuegos.map((videojuego) => (
+              {BuscarVideojuego.map((videojuego) => (
                 <tr key={videojuego._id}>
                   <td>{videojuego.name}</td>
                   <td>{videojuego.plataforma}</td>
                   <td>{videojuego.type}</td>
                   <td>
                     <Acciones>
-                      <BotonEditar onClick={() => navigate("/videojuegos/" + videojuego._id + "/editar")}>Editar</BotonEditar>
+                      <Boton onClick={() => navigate("/videojuegos/" + videojuego._id + "/editar")}>Editar</Boton>
                       <BotonEliminar type="button" onClick={() => setVideojuegoAEliminar(videojuego)}>Eliminar</BotonEliminar>
                     </Acciones>
                   </td>

@@ -4,6 +4,8 @@ import { useGet } from "../hooks/useGet"
 import type { Review as ReviewTipo } from "../types"
 import { api } from "../services/api"
 import Modal from "../componentes/Modal"
+import { BotonCancelar, BotonEliminar} from "../componentes/Boton"
+
 
 const Pagina = styled.div`
   min-height: 900px;
@@ -49,18 +51,6 @@ const Acciones = styled.div`
   gap: ${({ theme }) => theme.espaciado.poco};
 `
 
-const BotonEliminar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.rojo};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonCancelar = styled(BotonEliminar)`
-  background: ${({ theme }) => theme.color.azul};
-`
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};

@@ -3,6 +3,7 @@ import { useState } from "react"
 import type { FormEvent } from "react"
 import { useNavigate } from "react-router"
 import { useAuth } from "../hooks/useAuth"
+import Boton,{ BotonCancelar } from "../componentes/Boton"
 
 const Pagina = styled.div`
   min-height: 900px;
@@ -28,28 +29,11 @@ const Campo = styled.input`
   border-radius: ${({ theme }) => theme.radio_borde.poco};
 `
 
-const Boton = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
 const MensajeError = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.color.rojo};
 `
 
-const BotonCancelar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.rojo};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
 
 function Login() {
     const [email, setEmail] = useState("")

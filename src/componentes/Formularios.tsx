@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import { useState } from "react"
 import type { FormEvent } from "react"
 import type { DatosVideojuego } from "../types"
+import Boton, {BotonCancelar} from "./Boton"
 
 const Form = styled.form`
   display: flex;
@@ -24,19 +25,6 @@ const Acciones = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.espaciado.poco};
   color: ${({ theme }) => theme.color.blanco};
-`
-
-const Boton = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco} ${({ theme }) => theme.espaciado.medio};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.medio};
-  background: ${({ theme }) => theme.color.azul};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonCancelar = styled(Boton)`
-  background: ${({ theme }) => theme.color.rojo};
 `
 
 const MensajeError = styled.p`
@@ -85,13 +73,13 @@ function Formularios({ onGuardar, onCancelar, inicial, enviando }: FormularioPro
         value={plataforma}
         onChange={(e) => setPlataforma(e.target.value)}
         placeholder="Plataforma"
-        maxLength={100}
+        maxLength={30}
       />
       <Campo
         value={type}
         onChange={(e) => setType(e.target.value)}
         placeholder="Tipo (Aventura, RPG...)"
-        maxLength={100}
+        maxLength={30}
       />
 
       {error && <MensajeError>{error}</MensajeError>}

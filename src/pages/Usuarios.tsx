@@ -5,6 +5,7 @@ import type { UsuarioAdmin } from "../types"
 import { useNavigate } from "react-router"
 import { api } from "../services/api"
 import Modal from "../componentes/Modal"
+import Boton, {BotonCancelar, BotonEliminar} from "../componentes/Boton"
 
 const Pagina = styled.div`
   min-height: 900px;
@@ -60,27 +61,7 @@ const Acciones = styled.div`
   gap: ${({ theme }) => theme.espaciado.poco};
 `
 
-const BotonEditar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.azul};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
 
-const BotonEliminar = styled.button`
-  padding: ${({ theme }) => theme.espaciado.poco};
-  border: none;
-  border-radius: ${({ theme }) => theme.radio_borde.poco};
-  background: ${({ theme }) => theme.color.rojo};
-  color: ${({ theme }) => theme.color.blanco};
-  cursor: pointer;
-`
-
-const BotonCancelar = styled(BotonEliminar)`
-  background: ${({ theme }) => theme.color.azul};
-`
 
 const MensajeError = styled.p`
   color: ${({ theme }) => theme.color.rojo};
@@ -145,7 +126,7 @@ function Usuarios() {
                   <td>{u.rol}</td>
                   <td>
                     <Acciones>
-                      <BotonEditar type="button" onClick={() => navigate("/usuarios/" + u._id + "/editar")}>Editar</BotonEditar>
+                      <Boton type="button" onClick={() => navigate("/usuarios/" + u._id + "/editar")}>Editar</Boton>
                       <BotonEliminar type="button" onClick={() => setUsuarioAEliminar(u)}>Eliminar</BotonEliminar>
                     </Acciones>
                   </td>

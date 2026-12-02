@@ -13,13 +13,13 @@ const Barra = styled.aside`
   gap: ${({ theme }) => theme.espaciado.poco};
   padding: ${({ theme }) => theme.espaciado.medio};
   background: ${({ theme }) => theme.color.negro};
-  border-right: 1px solid ${({ theme }) => theme.color.gris};
+  border-right: 2px solid ${({ theme }) => theme.color.gris};
 `
 
 const Titulo = styled.h1`
   margin: 0 0 ${({ theme }) => theme.espaciado.medio};
   color: ${({ theme }) => theme.color.blanco};
-  font-size: 1.25rem;
+  font-size: 1.5rem;
 `
 
 const Enlace = styled(NavLink)`
